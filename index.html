@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Você 💙</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #020615;
+      color: #fff;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .cursive {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .content {
+      max-width: 800px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: #8fd3ff;
+      margin-bottom: 30px;
+      font-weight: 400;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      text-shadow: 0 0 20px rgba(143, 211, 255, 0.3);
+    }
+
+    h1.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    p {
+      font-size: 1.35rem;
+      line-height: 1.9;
+      opacity: 0.85;
+      font-weight: 300;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1.2s ease 0.3s, transform 1.2s ease 0.3s;
+    }
+
+    p.show {
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Efeitos de fundo */
+    .glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(63, 169, 245, 0.15), transparent 70%);
+      filter: blur(80px);
+      animation: float 20s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .glow-2 {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(255, 182, 193, 0.1), transparent 70%);
+      filter: blur(100px);
+      animation: float 18s ease-in-out infinite reverse;
+      z-index: 1;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(100px, -80px) scale(1.1); }
+      50% { transform: translate(-80px, 100px) scale(0.9); }
+      75% { transform: translate(-100px, -60px) scale(1.05); }
+    }
+
+    /* Borboletas otimizadas */
+    .butterfly {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      filter: drop-shadow(0 0 8px rgba(143, 211, 255, 0.7));
+    }
+
+    .butterfly .body {
+      position: absolute;
+      width: 8px;
+      height: 24px;
+      background: #8fd3ff;
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .butterfly .wing {
+      position: absolute;
+      width: 24px;
+      height: 30px;
+      background: linear-gradient(135deg, rgba(143, 211, 255, 0.9), rgba(143, 211, 255, 0.6));
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      top: -5px;
+    }
+
+    .butterfly .wing.left {
+      left: -20px;
+      transform-origin: right center;
+      animation: wingLeft 0.8s ease-in-out infinite alternate;
+    }
+
+    .butterfly .wing.right {
+      right: -20px;
+      transform-origin: left center;
+      animation: wingRight 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes wingLeft {
+      0% { transform: rotateY(0deg) scale(1); }
+      100% { transform: rotateY(45deg) scale(1.05); }
+    }
+
+    @keyframes wingRight {
+      0% { transform: rotateY(0deg) scale(1); }
+      100% { transform: rotateY(-45deg) scale(1.05); }
+    }
+
+    /* Partículas de fundo */
+    .particle {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      background: rgba(143, 211, 255, 0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* Linhas sutis */
+    .line {
+      position: fixed;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(143, 211, 255, 0.3), transparent);
+      z-index: 1;
+      opacity: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 60px 20px 40px;
+      font-size: 0.9rem;
+      opacity: 0.5;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      p {
+        font-size: 1.15rem;
+        line-height: 1.7;
+      }
+      
+      .glow, .glow-2 {
+        width: 300px;
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section>
+    <div class="glow" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="glow-2" style="bottom: 20%; right: 10%; animation-delay: -2s;"></div>
+    <div class="content">
+      <h1 class="cursive">Assim como as borboletas…</h1>
+      <p class="cursive">Algumas coisas chegam na nossa vida devagar,</p>
+      <p class="cursive">colorindo tudo sem fazer barulho.</p>
+      <p class="cursive">E quando a gente percebe,</p>
+      <p class="cursive">já virou algo impossível de esquecer.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="glow" style="top: 30%; right: 15%; animation-delay: -3s;"></div>
+    <div class="glow-2" style="bottom: 10%; left: 15%; animation-delay: -5s;"></div>
+    <div class="content">
+      <h1 class="cursive">Você 💙</h1>
+      <p class="cursive">Você é leve,</p>
+      <p class="cursive">é rara,</p>
+      <p class="cursive">é daquelas presenças que transformam qualquer dia comum</p>
+      <p class="cursive">em um dia especial.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="glow" style="top: 20%; left: 20%; animation-delay: -7s;"></div>
+    <div class="glow-2" style="bottom: 30%; right: 20%; animation-delay: -9s;"></div>
+    <div class="content">
+      <!-- Título removido conforme solicitado -->
+      <p class="cursive">Eu não prometo perfeição,</p>
+      <p class="cursive">mas prometo cuidado.</p>
+      <p class="cursive">Não prometo dias sempre fáceis,</p>
+      <p class="cursive">mas prometo verdade.</p>
+      <p class="cursive" style="margin-top: 40px;">E se for pra voar,</p>
+      <p class="cursive">que seja ao seu lado.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="glow" style="top: 15%; right: 5%; animation-delay: -11s;"></div>
+    <div class="glow-2" style="bottom: 15%; left: 5%; animation-delay: -13s;"></div>
+    <div class="content">
+      <h1 class="cursive">Esse buquê é só um símbolo</h1>
+      <p class="cursive">Porque o que eu realmente queria te entregar</p>
+      <p class="cursive">não cabe nas mãos…</p>
+      <p class="cursive" style="margin-top: 30px;">só no coração.</p>
+    </div>
+  </section>
+
+  <footer>
+    Feito com carinho por Ariel 💙
+  </footer>
+
+  <script>
+    // Sistema de borboletas que aparecem com o scroll
+    const butterflies = [];
+    const butterflyCount = 25;
+    
+    // Criar borboletas
+    for(let i = 0; i < butterflyCount; i++) {
+      const butterfly = document.createElement('div');
+      butterfly.className = 'butterfly';
+      
+      const body = document.createElement('div');
+      body.className = 'body';
+      
+      const wingLeft = document.createElement('div');
+      wingLeft.className = 'wing left';
+      
+      const wingRight = document.createElement('div');
+      wingRight.className = 'wing right';
+      
+      butterfly.appendChild(body);
+      butterfly.appendChild(wingLeft);
+      butterfly.appendChild(wingRight);
+      
+      document.body.appendChild(butterfly);
+      
+      // Configurações iniciais
+      butterfly.x = Math.random() * window.innerWidth;
+      butterfly.y = window.innerHeight + Math.random() * 100;
+      butterfly.speed = 0.5 + Math.random() * 1.5;
+      butterfly.wave = Math.random() * 2 + 0.5;
+      butterfly.amplitude = 30 + Math.random() * 40;
+      butterfly.phase = Math.random() * Math.PI * 2;
+      butterfly.active = false;
+      butterfly.opacity = 0;
+      
+      butterflies.push(butterfly);
+    }
+
+    // Sistema de partículas de fundo
+    const particles = [];
+    const particleCount = 100;
+    
+    for(let i = 0; i < particleCount; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      document.body.appendChild(particle);
+      
+      particle.x = Math.random() * window.innerWidth;
+      particle.y = Math.random() * window.innerHeight;
+      particle.speed = 0.1 + Math.random() * 0.3;
+      particle.size = 1 + Math.random() * 2;
+      particle.opacity = 0.2 + Math.random() * 0.3;
+      particle.direction = Math.random() * Math.PI * 2;
+      
+      particles.push(particle);
+    }
+
+    // Sistema de linhas sutis
+    const lines = [];
+    const lineCount = 8;
+    
+    for(let i = 0; i < lineCount; i++) {
+      const line = document.createElement('div');
+      line.className = 'line';
+      document.body.appendChild(line);
+      
+      line.x = Math.random() * window.innerWidth;
+      line.y = Math.random() * window.innerHeight;
+      line.width = 100 + Math.random() * 300;
+      line.angle = Math.random() * Math.PI;
+      line.speed = 0.02 + Math.random() * 0.03;
+      line.opacity = 0;
+      
+      lines.push(line);
+    }
+
+    // Observador para mostrar texto
+    const textObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          const content = entry.target.parentElement;
+          const h1 = content.querySelector('h1');
+          const paragraphs = content.querySelectorAll('p');
+          
+          // Mostrar título se existir
+          if(h1) h1.classList.add('show');
+          
+          paragraphs.forEach(p => {
+            p.classList.add('show');
+          });
+          
+          // Ativar animações nesta seção
+          const sectionRect = content.parentElement.getBoundingClientRect();
+          const sectionCenterY = sectionRect.top + sectionRect.height / 2;
+          
+          // Ativar algumas borboletas
+          butterflies.forEach(b => {
+            if(!b.active && Math.random() > 0.7) {
+              b.active = true;
+              b.x = Math.random() * window.innerWidth;
+              b.y = sectionCenterY - 100 + Math.random() * 200;
+              b.opacity = 0.3 + Math.random() * 0.7;
+              b.style.opacity = b.opacity;
+            }
+          });
+          
+          // Ativar linhas
+          lines.forEach(l => {
+            if(l.opacity === 0 && Math.random() > 0.5) {
+              l.opacity = 0.1 + Math.random() * 0.2;
+              l.style.opacity = l.opacity;
+              l.x = Math.random() * window.innerWidth;
+              l.y = sectionCenterY + (Math.random() - 0.5) * 200;
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    // Observar todas as seções
+    document.querySelectorAll('.content').forEach(content => {
+      textObserver.observe(content);
+    });
+
+    // Função de animação principal
+    function animate() {
+      const scrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const scrollProgress = scrollY / (document.body.scrollHeight - windowHeight);
+      
+      // Animar borboletas
+      butterflies.forEach(b => {
+        if(b.active) {
+          // Movimento ondulado
+          b.y -= b.speed;
+          b.x += Math.sin(b.y * 0.01 + b.phase) * b.wave;
+          
+          // Flutuação vertical
+          b.y += Math.sin(Date.now() * 0.001 * b.speed) * 0.5;
+          
+          // Se sair da tela, reposicionar
+          if(b.y < -50 || b.y > windowHeight + 50 || b.x < -50 || b.x > window.innerWidth + 50) {
+            b.active = false;
+            b.style.opacity = 0;
+          } else {
+            // Atualizar posição
+            b.style.transform = `translate(${b.x}px, ${b.y}px)`;
+            b.style.opacity = b.opacity;
+          }
+        } else {
+          // Chance de ativar borboleta baseada no scroll
+          if(Math.random() > 0.995) {
+            b.active = true;
+            b.x = Math.random() * window.innerWidth;
+            b.y = windowHeight + 50;
+            b.opacity = 0.3 + Math.random() * 0.7;
+          }
+        }
+      });
+      
+      // Animar partículas
+      particles.forEach(p => {
+        p.x += Math.cos(p.direction) * p.speed;
+        p.y += Math.sin(p.direction) * p.speed;
+        
+        // Reposicionar se sair da tela
+        if(p.x < -10 || p.x > window.innerWidth + 10 || 
+           p.y < -10 || p.y > window.innerHeight + 10) {
+          p.x = Math.random() * window.innerWidth;
+          p.y = Math.random() * window.innerHeight;
+          p.direction = Math.random() * Math.PI * 2;
+        }
+        
+        p.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        p.style.width = `${p.size}px`;
+        p.style.height = `${p.size}px`;
+        p.style.opacity = p.opacity * (0.5 + scrollProgress * 0.5);
+      });
+      
+      // Animar linhas
+      lines.forEach(l => {
+        if(l.opacity > 0) {
+          // Movimento suave
+          l.x += Math.cos(l.angle) * l.speed;
+          l.y += Math.sin(l.angle) * l.speed;
+          
+          // Rotação sutil
+          l.angle += 0.001;
+          
+          // Se sair da tela, desvanecer
+          if(l.x < -l.width || l.x > window.innerWidth + l.width || 
+             l.y < -50 || l.y > window.innerHeight + 50) {
+            l.opacity = 0;
+          }
+          
+          l.style.transform = `
+            translate(${l.x}px, ${l.y}px) 
+            rotate(${l.angle}rad)
+          `;
+          l.style.width = `${l.width}px`;
+          l.style.opacity = l.opacity;
+        }
+      });
+      
+      // Atualizar opacidade das linhas baseada no scroll
+      const lineOpacity = 0.1 + scrollProgress * 0.2;
+      lines.forEach(l => {
+        if(l.opacity > 0) {
+          l.style.opacity = Math.min(l.opacity, lineOpacity);
+        }
+      });
+      
+      requestAnimationFrame(animate);
+    }
+
+    // Iniciar animações
+    animate();
+
+    // Inicializar algumas borboletas
+    setTimeout(() => {
+      for(let i = 0; i < 8; i++) {
+        butterflies[i].active = true;
+        butterflies[i].x = Math.random() * window.innerWidth;
+        butterflies[i].y = window.innerHeight * 0.3 + Math.random() * window.innerHeight * 0.4;
+        butterflies[i].opacity = 0.4 + Math.random() * 0.5;
+      }
+    }, 1000);
+
+    // Mostrar primeira seção imediatamente
+    window.addEventListener('load', () => {
+      const firstContent = document.querySelector('.content');
+      const firstH1 = firstContent.querySelector('h1');
+      const firstParagraphs = firstContent.querySelectorAll('p');
+      
+      setTimeout(() => {
+        if(firstH1) firstH1.classList.add('show');
+        
+        firstParagraphs.forEach((p, i) => {
+          setTimeout(() => {
+            p.classList.add('show');
+          }, i * 300);
+        });
+      }, 500);
+    });
+
+    // Efeito parallax suave para os glows
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const glows = document.querySelectorAll('.glow, .glow-2');
+      
+      glows.forEach(glow => {
+        const speed = 0.3;
+        const yPos = -(scrolled * speed);
+        glow.style.transform = `translateY(${yPos}px) scale(${1 + scrolled * 0.0001})`;
+      });
+    });
+  </script>
+
+</body>
+</html>
